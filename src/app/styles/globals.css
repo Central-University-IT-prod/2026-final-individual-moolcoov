@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@import "./animations.css";
+@import "./variants.css";
+
+:root {
+  --background: #151515;
+  --foreground: #fff;
+  --primary: #fff;
+  --primary-foreground: #151515;
+  --secondary: #303030;
+  --secondary-foreground: #e4e4e4;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --input: #ffffff26;
+  --border: #ffffff1a;
+  --ring: #737373;
+  --selection: #fff;
+  --selection-foreground: #151515;
+
+  --coin: #946000;
+  --coin-foreground: #ffa600;
+
+  --positive: #18361f;
+  --positive-foreground: #60ff7d;
+  --negative: #361818;
+  --negative-foreground: #ff7d7d;
+
+  --dev: #79d297;
+
+  --orange: #ff6614;
+  --green: #9dff14;
+  --blue: #14ccff;
+  --violet: #ac40ff;
+  --yellow: #ffa600;
+  --pink: #ff4c79;
+  --red: #ff4040;
+  --teal: #40ffc9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
+
+  --color-coin: var(--coin);
+  --color-coin-foreground: var(--coin-foreground);
+
+  --color-positive: var(--positive);
+  --color-positive-foreground: var(--positive-foreground);
+  --color-negative: var(--negative);
+  --color-negative-foreground: var(--negative-foreground);
+
+  --color-dev: var(--dev);
+
+  --color-orange: var(--orange);
+  --color-green: var(--green);
+  --color-blue: var(--blue);
+  --color-violet: var(--violet);
+  --color-yellow: var(--yellow);
+  --color-pink: var(--pink);
+  --color-red: var(--red);
+  --color-teal: var(--teal);
+}
+
+@theme {
+  --font-sans: "Roboto Flex", Arial, Apple Color Emoji, Segoe UI Emoji;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans scheme-dark;
+    font-synthesis: none;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  ::selection {
+    @apply bg-selection text-selection-foreground;
+  }
+
+  #root {
+    @apply flex min-h-dvh flex-col;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
